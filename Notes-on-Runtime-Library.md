@@ -1,7 +1,16 @@
 Some pieces of the HILTI/Spicy runtime libraries come with some specific constraints and/or design goals. We collect some notes on that here.
 
 
-## `libhilti-rt`
+### Global State & Thread Safety
+
+- Generally, the runtime library should avoid global state wherever possible to remain thread-safe. While we currently are not spawning multiple threads, we will do so eventually.
+
+- To that end, most global state that the library needs is encapsulated in the `hilti::rt::Context` struct. Each thread gets its own context instance, and receives access to it through `hilti::rt::context::get()` (which internally uses a TLS variable). That means that all accesses to anything in `Context` are automatically thread-safe.
+
+- There's a small set of truely global state in `{hilti/spicy}/rt/global-state.h`. 
+    - Some of this is read-only configuration information, which is thread-safe.
+    - Some is state that needs to be managed acrosss threads; we need to review this, as currently some of that is *not* used in a thread-safe manner.
+    - Generally, we should avoid adding any truely global state wherever we can, unless there's a strong reason for doing so.
 
 ### Types
 
