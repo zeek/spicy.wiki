@@ -14,8 +14,8 @@
 	- Leverage static & dynamic analysis tools to spot trouble.
       
 - Thread safety: 
-        - All functionality needs to be thread-safe.
-        - Avoid globals, and think carefully about cases where we need them.\
+	- All functionality needs to be thread-safe.
+	- Avoid globals, and think carefully about cases where we need them.
 
 - Optimize runtime performance for Spicy’s use case:
 	- Tune implementation for common cases, such as through inlining of hot-path functionality.
