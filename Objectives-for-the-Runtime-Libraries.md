@@ -12,6 +12,10 @@
 	- No undefined behavior (e.g., iterators must be safe against the container resizing or going away; integers must not overflow).
 	- Unit tests covering all externally visible functionality (including everything used by the code generator).
 	- Leverage static & dynamic analysis tools to spot trouble.
+      
+- Thread safety: 
+        - All functionality needs to be thread-safe.
+        - Avoid globals, and think carefully about cases where we need them.\
 
 - Optimize runtime performance for Spicy’s use case:
 	- Tune implementation for common cases, such as through inlining of hot-path functionality.
