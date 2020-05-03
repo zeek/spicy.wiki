@@ -41,7 +41,39 @@ TODO
 
 ### Stream
 
-TODO
+`stream` is one of the most complex types internally. It is optimized for the use case of moving a sliding window over a large data stream. That use case comes with a few requirements:
+ 
+- Needs to efficiently support appending large blocks of data.
+- Needs to efficiently support trimming off data at the front of the stream, and release that memory.
+- Needs to provide safe views & iterators into the stream (more on that below).
+- Does not need to support mutation of data already appended.
+
+The current implementation uses a linked list of data chunks to support the "append" and "trim" operations. That's probably the right approach to keep, but it makes the iterators complex to implement safely as they need traverse across these chunks.
+
+Streams can be frozen, which signals that no more data will be added. That's how Spicy parsers detect the end of the input stream. Currently, that's just a flag on the stream that can be toggled anytime. It would be ok to disallow going back to unfrozen once a stream has been frozen once.
+
+### Iterators 
+
+The stream's iterators need to satisfy the standard safety requirements of catching accesses to invalidated data, and not preventing the underlying stream object from releasing memory that's no longer needed; that's all the same 
+as for any containers (see above). In additional, stream iterators must work with the "append" and "trim" operations in the following way:
+
+1. If an iterator refers to the current end of the stream (i.e., it has been created through `std::end(stream)`), it must keep referring to the stream's end even when data gets added. The iterator needs to move along with the stream to its new end (i.e., after the append, it must still equal `std::end(stream)`).
+
+2. If an iterator refers to a specific position inside the stream, it must not change that position when new data gets added. 
+
+3. If an iterator refers to a specific position inside the stream and the stream gets trimmed beyond that position, the iterator must become invalid (i.e., throw on dereference).
+
+4. If an iterator is advanced to an offset beyond the current end of the stream, it must become invalid. However, once sufficient data gets added for the iterator's new position to become available, the iterator must become valid and now support deref.
+
+5. Comparison of iterators must compare the position they are pointing to, even if any of them is invalid and/or before or beyond the currently available data. Likewise, the difference of two iterators must return the number of bytes between them in the stream's character space, even if any of them is invalid.
+
+### View
+
+A stream `view` is really just a pair of iterators marking beginning and end positions of window into the stream. Note that the iterator properties from above transfer over to a view. For example, if the view's end position is `std::end(stream)`, the view must grow with the stream.
+
+A stream view is one of the main data types used by Spicy parsers, and provides a number of methods to inspect the data it refers to; more actually than the stream itself.
+
+We should consider having "unsafe" ways to iterate over a view's data for efficiency, as that's a very common operation for other types of the runtime library.
 
 ## Global State & Thread Safety
 
