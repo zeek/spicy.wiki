@@ -33,11 +33,22 @@ Some pieces of the HILTI/Spicy runtime libraries come with some specific constra
 
 ### Integers
 
-TODO
+The main requirements for integers are:
 
-### String & Bytes
+1. No unsafe/undefined conversions (e.g., between signed/unsigned; or from more bits to less bits); unless explicitly override through `cast`.
+2. No overflows/underflows must go undetected (i.e., throw exceptions).
+ 
+### String
 
-TODO
+Strings are meant to capture character sequences meant for display to the user. They use UTF8 internally for storage, and character sets conversions must be well defined when creating instances, or extracting data.
+
+Strings are immutable.
+
+### Bytes
+
+Bytes capture raw data without associating meaning (or any encodings) with them.
+
+Bytes are "mostly immutable". Mostly because currently we do support an "append" operation as the one method changing the content of an existing bytes instance. The motivation here was that "append" is common enough that it might be more efficient to support it in-place. However, we could get rid of this exception if it helps otherwise.
 
 ### Stream
 
