@@ -2,9 +2,9 @@
 
 - Types should be default-constructible, so we can e.g., use them as globals.
 
-Some pieces of the HILTI/Spicy runtime libraries come with some specific constraints and/or design goals. We collect some notes on that here.
-
 ## Types
+
+Some pieces of the HILTI/Spicy runtime libraries come with some specific constraints and/or design goals. We collect some notes on that here.
 
 ### Containers (bytes/list/map/set/stream/vector)
 
