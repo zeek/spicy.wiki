@@ -5,7 +5,7 @@ Some pieces of the HILTI/Spicy runtime libraries come with some specific constra
 
 ### General requirements
 
-- Types should be default-constructable, so we can e.g., use them as globals.
+- Types should be default-constructible, so we can e.g., use them as globals.
 
 ### Containers (bytes/list/map/set/stream/vector)
 
