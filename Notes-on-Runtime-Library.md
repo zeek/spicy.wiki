@@ -3,6 +3,10 @@ Some pieces of the HILTI/Spicy runtime libraries come with some specific constra
 
 ## Types
 
+### General requirements
+
+- Types should be default-constructable, so we can e.g., use that as globals.
+
 ### Containers (bytes/list/map/set/stream/vector)
 
 - Our iterator interfaces aren't standard compliant at the moment, we should make them so. 
