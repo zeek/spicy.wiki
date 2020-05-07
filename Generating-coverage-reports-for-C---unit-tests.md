@@ -10,7 +10,10 @@ LLVM_PROFILE_FILE='/tmp/prof/default.profraw.%p' ninja check
 llvm-profdata merge -sparse /tmp/prof/default.profraw.* -o default.profdata
 
 # Export coverage information for each executable in lcov format, e.g., for `hilti-rt-tests`:
-llvm-cov export ./bin/hilti-rt-tests -instr-profile=default.profdata --format=lcov > hilti-rt-tests.lcov
+llvm-cov export \
+    ./bin/hilti-rt-tests \
+    -instr-profile=default.profdata \
+    --format=lcov > hilti-rt-tests.lcov
 
 # Generate a HTML report.
 genhtml hilti-rt-tests.lcov
