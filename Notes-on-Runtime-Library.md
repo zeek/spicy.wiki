@@ -71,15 +71,13 @@ Streams can be frozen, which signals that no more data will be added. That's how
 The stream's iterators need to satisfy the standard safety requirements of catching accesses to invalidated data, and not preventing the underlying stream object from releasing memory that's no longer needed; that's all the same 
 as for any containers (see above). In additional, stream iterators must work with the "append" and "trim" operations in the following way:
 
-1. If an iterator refers to the current end of the stream (i.e., it has been created through `std::end(stream)`), it must keep referring to the stream's end even when data gets added. The iterator needs to move along with the stream to its new end (i.e., after the append, it must still equal `std::end(stream)`).
+1. If an iterator refers to a specific position inside the stream, it must not change that position when new data gets added. 
 
-2. If an iterator refers to a specific position inside the stream, it must not change that position when new data gets added. 
+1. If an iterator refers to a specific position inside the stream and the stream gets trimmed beyond that position, the iterator must become invalid (i.e., throw on dereference).
 
-3. If an iterator refers to a specific position inside the stream and the stream gets trimmed beyond that position, the iterator must become invalid (i.e., throw on dereference).
+1. If an iterator is advanced to an offset beyond the current end of the stream, it must become invalid. However, once sufficient data gets added for the iterator's new position to become available, the iterator must become valid and now support deref.
 
-4. If an iterator is advanced to an offset beyond the current end of the stream, it must become invalid. However, once sufficient data gets added for the iterator's new position to become available, the iterator must become valid and now support deref.
-
-5. Comparison of iterators must compare the position they are pointing to, even if any of them is invalid and/or before or beyond the currently available data. Likewise, the difference of two iterators must return the number of bytes between them in the stream's character space, even if any of them is invalid.
+1. Comparison of iterators must compare the position they are pointing to, even if any of them is invalid and/or before or beyond the currently available data. Likewise, the difference of two iterators must return the number of bytes between them in the stream's character space, even if any of them is invalid.
 
 ### View
 
