@@ -1,0 +1,1 @@
+See table in [Google Doc](https://docs.google.com/spreadsheets/d/15t2OgSTwOzhFnb9WicYgB7EZcgab6-86Rcyqi19vEPQ).
