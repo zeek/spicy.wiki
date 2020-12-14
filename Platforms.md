@@ -24,8 +24,8 @@ We plan to follow Zeek on supported platforms. For that the following platforms 
 | ------------ | ------- | ---- | ---- | --- |
 | Centos | 7 | 3.0.11 | 11.0.0 | ✅ | 
 | Centos | 8 | 3.0.11 | 11.0.0 | ✅ |
-| Debian | 9 | 3.0.11 | 9.0.0 | 🚧 |
-| Debian | 10 | 3.0.11 | 9.0.0 | 🚧 |
+| Debian | 9 | 3.0.11 | 11.0.0 | 🚧 |
+| Debian | 10 | 3.0.11 | 11.0.0 | 🚧 |
 | Fedora | 32 | | | |
 | Fedora | 33 | | | |
 | FreeBSD | 11.4 | | | 🚧 |
