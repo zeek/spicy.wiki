@@ -26,11 +26,11 @@ We plan to follow Zeek on supported platforms. For that the following platforms 
 | Centos | 8 | 3.0.11 | 11.0.0 | ✅ |
 | Debian | 9 | 3.0.11 | 11.0.0 | 🚧 |
 | Debian | 10 | 3.0.11 | 11.0.0 | 🚧 |
-| Fedora | 32 | | | |
+| Fedora | 32 | 3.0.11 | 10.0.0 | 🚧 |
 | Fedora | 33 | | | |
 | FreeBSD | 11.4 | | | 🚧 |
 | FreeBSD | 12.2 | | | 🚧 |
 | MacOS | Catalina | 3.2.2 | 11.0.0 | ✅ |
 | Ubuntu | 16.04 | | | |
-| Ubuntu | 18.04 | | | |
-| Ubuntu | 20.04 | | | |
+| Ubuntu | 18.04 | | | 🚧 |
+| Ubuntu | 20.04 | | | 🚧 |
