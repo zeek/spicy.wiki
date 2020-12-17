@@ -1,36 +1,29 @@
-# Platforms tested in CI
+# Platforms
 
-The following configurations are tested in CI:
+The setups tested in CI are intended to cover all platforms supported under [Zeek's platform support policy](https://github.com/zeek/zeek/wiki/Platform-Support-Policy). Some platforms are supported on a best effort basis.
 
-| Distribution   | Compiler | Zeek   | LLVM (JIT enabled) | Static? |
-| ------------   | -------- | ----   | ----               | ------- |
-| ubuntu-19.10   | clang-9  | 3.2.2  | 9.0.0              | ❌      |
-| ubuntu-19.10   | clang-10 | 3.0.11 | 10.0.0             | ❌      |
-| ubuntu-19.10   | clang-9  | 3.0.11 | 9.0.0              | ✅      |
-| ubuntu-19.10   | gcc-9    | 3.0.11 | ❌                 | ❌      |
-| MacOS Catalina | clang-11 | 3.2.2  | 11.0.0             | ❌      |
-| alpine-3.12    | clang-10 | 3.0.3  | 10.0.0             | ❌      |
-| centos-7       | clang-11 | 3.0.11 | 11.0.0             | ❌      |
-| centos-8       | clang-11 | 3.0.11 | 11.0.0             | ❌      |
+The following configurations are continuously tested in CI:
 
+| Distribution              | Compiler    | Zeek   | LLVM   | Supported platform | Notes                                                           |
+| ------------              | --------    | ----   | ----   | ------------------ | -------                                                         |
+| ubuntu-20.04              | clang-9     | 3.2.2  | 9.0.0  | ✅                 |                                                                 |
+| ubuntu-20.04              | clang-10    | 3.0.11 | 10.0.0 | ✅                 |                                                                 |
+| ubuntu-20.04              | clang-9     | 3.0.11 | 9.0.0  | ✅                 | uses static libraries                                           |
+| ubuntu-20.04              | gcc-9       | 3.0.11 | N/A    | ✅                 | JIT disabled                                                    |
+| ubuntu-16                 | clang-11    | 3.0.11 | 11.0.0 | ✅                 | `master` only                                                   |
+| ubuntu-18                 | clang-9     | 3.0.11 | 9.0.0  | ✅                 | `master` only                                                   |
+| ubuntu-20                 | clang-9     | 3.0.11 | 9.0.0  | ✅                 | `master` only                                                   |
+| MacOS Catalina            | clang-11    | 3.2.2  | 11.0.0 | ✅                 |                                                                 |
+| MacOS Catalina (Homebrew) | Apple clang | 3.2.2  | 11.0.0 | Best effort        | `master` only; Zeek and Spicy from Homebrew; only sanity checks |
+| alpine-3.12               | clang-10    | 3.0.3  | 10.0.0 | Best effort        |                                                                 |
+| centos-7                  | clang-11    | 3.0.11 | 11.0.0 | ✅                 |                                                                 |
+| centos-8                  | clang-11    | 3.0.11 | 11.0.0 | ✅                 |                                                                 |
+| fedora-32                 | clang-10    | 3.0.11 | 10.0.1 | ✅                 | `master` only                                                   |
+| fedora-32                 | clang-10    | 3.0.11 | 10.0.1 | ✅                 | `master` only                                                   |
+| fedora-33                 | clang-11    | 3.0.11 | 11.0.1 | ✅                 | `master` only                                                   |
+| freebsd-11.04             | clang-11    | 3.0.11 | 11.0.0 | 🚧                 | `master` only; Zeek from distribution                           |
+| freebsd-12.02             | clang-11    | 3.0.11 | 11.0.0 | 🚧                 | `master` only; Zeek from distribution                           |
 
-# Supported platforms
-
-_This is currently work in progress._
-
-We plan to follow Zeek on supported platforms. For that the following platforms are required:
-
-| Distribution | Release | Zeek | LLVM | CI? |
-| ------------ | ------- | ---- | ---- | --- |
-| Centos | 7 | 3.0.11 | 11.0.0 | ✅ | 
-| Centos | 8 | 3.0.11 | 11.0.0 | ✅ |
-| Debian | 9 | 3.0.11 | 11.0.0 | 🚧 |
-| Debian | 10 | 3.0.11 | 11.0.0 | 🚧 |
-| Fedora | 32 | 3.0.11 | 10.0.0 | 🚧 |
-| Fedora | 33 | 3.0.11 | 11.0.0 | 🚧 |
-| FreeBSD | 11.4 | | | 🚧 |
-| FreeBSD | 12.2 | | | 🚧 |
-| MacOS | Catalina | 3.2.2 | 11.0.0 | ✅ |
-| Ubuntu | 16.04 | | | |
-| Ubuntu | 18.04 | | | 🚧 |
-| Ubuntu | 20.04 | | | 🚧 |
+But for Zeek we typically prefer distribution packages over installing directly
+from source; for Zeek we use prebuild pinned packages from [Zeek's build
+service](https://build.opensuse.org/package/show/security:zeek/zeek). For some setups it might still be necessary to install requirements from non-distribution sources; we e.g., install LLVM from [upstream packages for Debian-like distributions](https://apt.llvm.org/) or from source; the same sometimes applies to Bison, Flex, or CMake.
