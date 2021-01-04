@@ -13,6 +13,8 @@ The following configurations are continuously tested in CI:
 | ubuntu-16                 | clang-11    | 3.0.11 | 11.0.0 | ✅                 | `master` only                                                   |
 | ubuntu-18                 | clang-9     | 3.0.11 | 9.0.0  | ✅                 | `master` only                                                   |
 | ubuntu-20                 | clang-9     | 3.0.11 | 9.0.0  | ✅                 | `master` only                                                   |
+| debian-9                  | clang-11    | 3.2.2  | 11.0.0 | ✅                 | `master` only                                                   |
+| debian-10                 | clang-11    | 3.0.11 | 11.0.0 | ✅                 | `master` only                                                   |
 | MacOS Catalina            | clang-11    | 3.2.2  | 11.0.0 | ✅                 |                                                                 |
 | MacOS Catalina (Homebrew) | Apple clang | 3.2.2  | 11.0.0 | Best effort        | `master` only; Zeek and Spicy from Homebrew; only sanity checks |
 | alpine-3.12               | clang-10    | 3.0.3  | 10.0.0 | Best effort        |                                                                 |
@@ -27,3 +29,4 @@ The following configurations are continuously tested in CI:
 But for Zeek we typically prefer distribution packages over installing directly
 from source; for Zeek we use prebuild pinned packages from [Zeek's build
 service](https://build.opensuse.org/package/show/security:zeek/zeek). For some setups it might still be necessary to install requirements from non-distribution sources; we e.g., install LLVM from [upstream packages for Debian-like distributions](https://apt.llvm.org/) or from source; the same sometimes applies to Bison, Flex, or CMake.
+
