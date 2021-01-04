@@ -15,9 +15,10 @@ The following configurations are continuously tested in CI:
 | ubuntu-18                 | clang-9     | 3.0.11   | 9.0.0  | ✅                 | `master` only                                                   |
 | ubuntu-20                 | clang-9     | 3.0.11   | 9.0.0  | ✅                 | `master` only                                                   |
 | debian-9                  | clang-11    | 3.2.2    | 11.0.0 | ✅                 | `master` only                                                   |
-| debian-10                 | clang-11    | 3.0.11   | 11.0.0 | ✅                 | `master` only                                                   |
+| debian-10                 | clang-11    | 3.0.11   | 11.0.0 | 🚧                 | `master` only                                                   |
 | MacOS Catalina            | clang-11    | 3.2.2    | 11.0.0 | ✅                 |                                                                 |
 | MacOS Catalina (Homebrew) | Apple clang | 3.2.2    | 11.0.0 | Best effort        | `master` only; Zeek and Spicy from Homebrew; only sanity checks |
+| MacOS Big Sur             | clang-11    | 3.2.2    | 11.0.0 | 🚧                 |                                                                 |
 | MacOS Big Sur (Homebrew)  | Apple clang | 3.2.2    | 11.0.0 | 🚧                 | `master` only; Zeek and Spicy from Homebrew; only sanity checks |
 | alpine-3.12               | clang-10    | 3.0.3    | 10.0.0 | Best effort        |                                                                 |
 | centos-7                  | clang-11    | 3.0.11   | 11.0.0 | ✅                 |                                                                 |
