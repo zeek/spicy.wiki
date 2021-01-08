@@ -26,11 +26,12 @@ The following configurations are continuously tested in CI:
 | fedora-32                 | clang-10    | 3.0.11   | 10.0.1 | ✅                 | `master` only                                                   |
 | fedora-32                 | clang-10    | 3.0.11   | 10.0.1 | ✅                 | `master` only                                                   |
 | fedora-33                 | clang-11    | 3.0.11   | 11.0.1 | ✅                 | `master` only                                                   |
-| freebsd-11.04             | clang-11    | 3.0.11   | 11.0.0 | 🚧                 | `master` only; Zeek from distribution                           |
-| freebsd-12.02             | clang-11    | 3.0.11   | 11.0.0 | 🚧                 | `master` only; Zeek from distribution                           |
+| freebsd-11.04             | clang-11    | 3.0.12   | 11.0.0 | ✅                 | Zeek from distribution                                          |
+| freebsd-12.02             | clang-11    | 3.0.12   | 11.0.0 | ✅                 | Zeek from distribution                                          |
 
 But for Zeek we typically prefer distribution packages over installing directly
 from source; for Zeek we use prebuild pinned packages from [Zeek's build
 service](https://build.opensuse.org/package/show/security:zeek/zeek). For some setups it might still be necessary to install requirements from non-distribution sources; we e.g., install LLVM from [upstream packages for Debian-like distributions](https://apt.llvm.org/) or from source; the same sometimes applies to Bison, Flex, or CMake.
+
 
 
