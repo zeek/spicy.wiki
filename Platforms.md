@@ -6,7 +6,7 @@ The following configurations are continuously tested in CI:
 
 | Distribution              | Compiler     | Zeek     | Supported platform | Notes                                                                     |
 | ------------              | --------     | ----     | ------------------ | -------                                                                   |
-| ubuntu-20.04              | clang-9.3.0  | 3.2.2    | ✅                 |                                                                           |
+| ubuntu-20.04              | clang-9.3.0  | 3.2.2    | ✅                 | with ASAN                                                                 |
 | ubuntu-20.04              | clang-10.0.1 | 3.0.11   | ✅                 |                                                                           |
 | ubuntu-20.04              | clang-9.3.0  | 3.0.11   | ✅                 | uses static libraries                                                     |
 | ubuntu-20.04              | gcc-9.3.0    | 3.0.11   | ✅                 | JIT disabled                                                              |
@@ -31,3 +31,4 @@ The following configurations are continuously tested in CI:
 But for Zeek we typically prefer distribution packages over installing directly
 from source; for Zeek we use prebuild pinned packages from [Zeek's build
 service](https://build.opensuse.org/package/show/security:zeek/zeek). For some setups it might still be necessary to install requirements from non-distribution sources; we e.g., install LLVM from [upstream packages for Debian-like distributions](https://apt.llvm.org/) or from source; the same sometimes applies to Bison, Flex, or CMake.
+
