@@ -1,6 +1,4 @@
-# Platforms
-
-## Supported platforms
+# Supported platforms
 
 The setups tested in CI are intended to cover all platforms supported under [Zeek's platform support policy](https://github.com/zeek/zeek/wiki/Platform-Support-Policy). Some platforms are supported on a best effort basis.
 
@@ -30,7 +28,7 @@ But for Zeek we typically prefer distribution packages over installing directly
 from source; for Zeek we use prebuild pinned packages from [Zeek's build
 service](https://build.opensuse.org/package/show/security:zeek/zeek). For some setups it might still be necessary to install requirements from non-distribution sources; we e.g., install LLVM from [upstream packages for Debian-like distributions](https://apt.llvm.org/) or from source; the same sometimes applies to Bison, Flex, or CMake.
 
-## Additional configurations tested in CI
+# Additional configurations tested in CI
 
 The following additional configurations are also tested in CI:
 
