@@ -6,7 +6,6 @@ The following configurations are continuously tested in CI:
 
 | Platform                  | Compiler     | Zeek     | Supported platform | CI       | Notes                                                      |
 | ------------              | --------     | ----     | ------------------ | --       | -------                                                    |
-| ubuntu-20.04              | clang-11.1.0 | `master` | Best effort        | `master` |                                                            |
 | alpine-3.12               | gcc-9.3.0    | 3.0.3    | ✅                 | ✅       |                                                            |
 | centos-7                  | gcc-9.3.1    | 3.0.11   | ✅                 | ✅       |                                                            |
 | centos-8                  | gcc-9.2.1    | 3.0.11   | ✅                 | ✅       |                                                            |
@@ -32,9 +31,11 @@ service](https://build.opensuse.org/package/show/security:zeek/zeek). For some s
 
 The following additional configurations are also tested in CI:
 
-| Platform     | Compiler     | Zeek   | Notes                 |
-| ------------ | --------     | ----   | -------               |
-| ubuntu-20.04 | clang-9.3.0  | 3.2.2  | with ASAN             |
-| ubuntu-20.04 | clang-10.0.1 | 3.0.11 |                       |
-| ubuntu-20.04 | clang-9.3.0  | 3.0.11 | uses static libraries |
-| ubuntu-20.04 | gcc-9.3.0    | 3.0.11 | JIT disabled          |
+| Platform     | Compiler     | Zeek     | Notes                 |
+| ------------ | --------     | ----     | -------               |
+| ubuntu-20.04 | clang-9.3.0  | 3.2.2    | with ASAN             |
+| ubuntu-20.04 | clang-10.0.1 | 3.0.11   |                       |
+| ubuntu-20.04 | clang-9.3.0  | 3.0.11   | uses static libraries |
+| ubuntu-20.04 | gcc-9.3.0    | 3.0.11   | JIT disabled          |
+| ubuntu-20.04 | clang-11.1.0 | `master` |                       |
+
