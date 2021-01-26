@@ -33,9 +33,9 @@ The following additional configurations are also tested in CI:
 
 | Platform     | Compiler     | Zeek     | Notes                 |
 | ------------ | --------     | ----     | -------               |
-| ubuntu-20.04 | clang-9.3.0  | 3.2.2    | with ASAN             |
+| ubuntu-20.04 | clang-9.0.1  | 3.2.2    | with ASAN             |
 | ubuntu-20.04 | clang-10.0.1 | 3.0.11   |                       |
-| ubuntu-20.04 | clang-9.3.0  | 3.0.11   | uses static libraries |
+| ubuntu-20.04 | clang-9.0.1  | 3.0.11   | uses static libraries |
 | ubuntu-20.04 | gcc-9.3.0    | 3.0.11   | JIT disabled          |
 | ubuntu-20.04 | clang-11.1.0 | `master` |                       |
 
