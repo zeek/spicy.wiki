@@ -19,9 +19,9 @@ The following configurations are continuously tested in CI, see the build config
 | [debian-9](https://github.com/zeek/spicy/blob/master/docker/Dockerfile.debian-9)       | clang-11    | 3.2  | ✅                 | `master` | [Compiler from LLVM upstream](https://apt.llvm.org/)                                                             |
 | [debian-10](https://github.com/zeek/spicy/blob/master/docker/Dockerfile.debian-10)     | clang-11    | 3.0  | 🚧                 | `master` | [Compiler from LLVM upstream](https://apt.llvm.org/); see [this issue](https://github.com/zeek/spicy/issues/629) |
 | [MacOS Catalina](https://github.com/zeek/spicy/blob/master/.cirrus.yml)                | Apple Clang | 3.2  | ✅                 | ✅       |                                                                                                                  |
-| [MacOS Catalina (Homebrew)](https://github.com/zeek/spicy/blob/master/.cirrus.yml)     | Apple Clang | 3.2  | ✅                 | `master` | Zeek and Spicy from Homebrew; only sanity checks                                                                 |
+| [MacOS Catalina (Homebrew)](https://github.com/zeek/homebrew-zeek)                     | Apple Clang | 3.2  | ✅                 | `master` | Zeek and Spicy from Homebrew; only sanity checks                                                                 |
 | [MacOS Big Sur](https://github.com/zeek/spicy/blob/master/.cirrus.yml)                 | Apple Clang | 3.2  | ✅                 | ✅       |                                                                                                                  |
-| [MacOS Big Sur (Homebrew)](https://github.com/zeek/spicy/blob/master/.cirrus.yml)      | Apple Clang | 3.2  | ✅                 | `master` | Zeek and Spicy from Homebrew; only sanity checks                                                                 |
+| [MacOS Big Sur (Homebrew)](https://github.com/zeek/homebrew-zeek)                      | Apple Clang | 3.2  | ✅                 | `master` | Zeek and Spicy from Homebrew; only sanity checks                                                                 |
 
 But for Zeek we typically prefer distribution packages over installing directly
 from source; for Zeek we use prebuild pinned packages from [Zeek's build
@@ -31,11 +31,12 @@ service](https://build.opensuse.org/package/show/security:zeek/zeek). For some s
 
 The following additional configurations are also tested in CI:
 
-| Platform     | Compiler | Zeek     | Notes                 |
-| ------------ | -------- | ----     | -------               |
-| ubuntu-20.04 | clang-9  | 3.2      | with ASAN             |
-| ubuntu-20.04 | clang-10 | 3.0      |                       |
-| ubuntu-20.04 | clang-9  | 3.0      | uses static libraries |
-| ubuntu-20.04 | gcc-9    | 3.0      | JIT disabled          |
-| ubuntu-20.04 | clang-11 | `master` |                       |
+| Platform     | Compiler | Zeek     | CI       | Configuration                       | Notes                 |
+| ------------ | -------- | ----     | --       | -------------                       | -------               |
+| ubuntu-20.04 | clang-10 | 3.2      | ✅       | `--enable-debug --enable-sanitizer` | with ASAN             |
+| ubuntu-20.04 | clang-10 | 3.0      | ✅       |                                     |                       |
+| ubuntu-20.04 | clang-9  | 3.0      | ✅       | `--build-static-libs`               | uses static libraries |
+| ubuntu-20.04 | gcc-9    | 3.0      | ✅       | `--build-toolchain=no`              | toolchain disabled    |
+| ubuntu-20.04 | clang-11 | `master` | `master` |                                     |                       |
+
 
