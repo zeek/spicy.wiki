@@ -37,6 +37,4 @@ The following additional configurations are also tested in CI:
 | ubuntu-20.04 | clang-10 | 3.0      | ✅       |                                     |                       |
 | ubuntu-20.04 | clang-9  | 3.0      | ✅       | `--build-static-libs`               | uses static libraries |
 | ubuntu-20.04 | gcc-9    | 3.0      | ✅       | `--build-toolchain=no`              | toolchain disabled    |
-| ubuntu-20.04 | clang-11 | `master` | `master` |                                     |                       |
-
-
+| ubuntu-20.04 | clang-11 | `master` | `master` |                                     | not required to pass  |
