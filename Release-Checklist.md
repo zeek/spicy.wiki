@@ -8,9 +8,10 @@ One time changes as we make the 1st release:
 General process:
 * Update `release` version in `doc/conf.py` (we could put this information somewhere else, too).
 * bump version in [Spicy Homebrew formula](https://github.com/zeek/homebrew-zeek/blob/master/Formula/spicy.rb)
-* if needed: cut release branch (naming scheme `release/X.Y`)
-* tag a release with `update-changes -R vX.Y.Z`. _The commit message must not contain `skip CI` (from default template) as that would skip the release pipeline
-* push tags
+* if needed: cut release branch (naming scheme `release/X.Y`) and change to it
+* tag a release with `update-changes -R vX.Y.Z`. _The commit message **must not** contain `skip CI` (from default template) as that would skip the release pipeline
+    - If this is a major release cherry this commit into the `main` branch
+* push tags (`release`, `vX.Y.Z`) and branch (`release/X.Y`)
 * wait for [release to be created](https://github.com/zeek/spicy/releases). This might take some time as the release job waits for other jobs to pass first
 * confirm that release artifacts contain all artifacts; if missing download from the Cirrus CI task artifacts and download manually (rename if needed)
 * check that source tarball `spicy-X.Y.Z.tar.gz` has correct name; else rename via edit of release
