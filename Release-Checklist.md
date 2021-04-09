@@ -13,3 +13,4 @@ General process:
 * push tags
 * wait for [release to be created](https://github.com/zeek/spicy/releases). This might take some time as the release job waits for other jobs to pass first
 * confirm that release artifacts contain all artifacts; if missing download from the Cirrus CI task artifacts and download manually (rename if needed)
+* check that source tarball `spicy-X.Y.Z.tar.gz` has correct name; else rename via edit of release
