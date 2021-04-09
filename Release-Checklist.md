@@ -16,9 +16,11 @@ General process:
 * remove stray "releases" like `release` or `beta` produced by GH from tags
 * confirm that release artifacts contain all artifacts; if a platform is missing download its release artifact from the Cirrus CI task artifacts and upload manually (rename if needed); you can use e.g., `scripts/store_release_artifacts --commit vX.Y.Z` to download all artifacts for a certain tag.
 * check that source tarball `spicy-X.Y.Z.tar.gz` has correct name; else rename via edit of release
-* if update to latest release: update the `spicy:latest` Docker image
+* if update to latest release:
+  - update the `spicy:latest` Docker image
     ```
     docker pull zeekurity/spicy:X.Y.Z
     docker tag zeekurity/spicy:X.Y.Z zeekurity/spicy:latest
     docker push zeekurity/spicy:latest  # Requires `docker login` for 'zeekurity' user
     ```
+  - update `README` to point the overview table near the top to point to the latest release
