@@ -13,7 +13,7 @@ General process:
     - If this is a major release cherry this commit into the `main` branch
 * push tags (`release`, `vX.Y.Z`) and branch (`release/X.Y`)
 * wait for [release to be created](https://github.com/zeek/spicy/releases). This might take some time as the release job waits for other jobs to pass first
-* confirm that release artifacts contain all artifacts; if missing download from the Cirrus CI task artifacts and download manually (rename if needed)
+* confirm that release artifacts contain all artifacts; if a platform is missing download its release artifact from the Cirrus CI task artifacts and upload manually (rename if needed); you can use e.g., `scripts/store_release_artifacts --commit vX.Y.Z` to download all artifacts for a certain tag.
 * check that source tarball `spicy-X.Y.Z.tar.gz` has correct name; else rename via edit of release
 * if new major release: update the `spicy:latest` Docker image
     ```
