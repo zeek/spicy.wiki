@@ -1,5 +1,5 @@
 
-# Scope
+# Goals
 
 The HILTI/Spicy AST infrastructure has become pretty complex, inconsistent at times, and generally hard to maintain & extend. There are a few areas here that are worth looking into for improving the state of affairs.
 
