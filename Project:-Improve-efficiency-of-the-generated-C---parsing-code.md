@@ -8,6 +8,9 @@ With that in mind, the most promising class of optimizations is anything that ex
 
 - Skip any hooks that aren’t ever implemented.
 
+- Skip types that aren't needed
+	- Don't emit anything relating to a non-public type that's not used anywhere (units, enums, etc.)
+
 - Skip unit state that’s never used:
 	- Sink state (including for reassembly)
 	- Filter state (and aim to infer `%filter` automatically)
