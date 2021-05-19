@@ -7,6 +7,7 @@ One time changes as we make the 1st release:
 
 General process:
 * Update `release` version in `doc/conf.py` (we could put this information somewhere else, too).
+* Make sure that Git submodules (at least `zeek/spicy-plugin` and `zeek/spicy-analyzers`) are up-to-date.
 * bump version in [Spicy Homebrew formula](https://github.com/zeek/homebrew-zeek/blob/master/Formula/spicy.rb)
 * if needed: cut release branch (naming scheme `release/X.Y`) and change to it
 * tag a release with `update-changes -R vX.Y.Z`. _The commit message **must not** contain `skip CI` (from default template) as that would skip the release pipeline
