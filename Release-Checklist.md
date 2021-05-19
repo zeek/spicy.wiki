@@ -20,9 +20,9 @@ General process:
 * if release branched from `main`:
     - add a new version skeleton to `NEWS.rst` and commit
     - create annotated tag for next version on that commit, e.g.,
-    ```
-    git tag -a vX.Y+1.Z -m 'Start of X.Y+1.Z development'
-    ```
+      ```
+      git tag -a vX.Y+1.Z -m 'Start of X.Y+1.Z development'
+      ```
 * if update to latest release:
   - update the `spicy:latest` Docker image
     ```
