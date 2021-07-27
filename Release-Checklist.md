@@ -10,7 +10,7 @@ General process:
 * Make sure that Git submodules (at least `zeek/spicy-plugin` and `zeek/spicy-analyzers`) are up-to-date.
 * if needed: cut release branch (naming scheme `release/X.Y`) and change to it
 * tag a release with `update-changes -R vX.Y.Z`. _The commit message **must not** contain `skip CI` (from default template) as that would skip the release pipeline
-    - If this is a major release cherry this commit into the `main` branch
+    - If this is a major release create a `X.Y+1-dev` commit on `main` and push it later.
 * push tags (`release`, `vX.Y.Z`) and branch (`release/X.Y`)
 * wait for [release to be created](https://github.com/zeek/spicy/releases). This might take some time as the release job waits for other jobs to pass first
 * remove stray "releases" like `release` or `beta` produced by GH from tags
