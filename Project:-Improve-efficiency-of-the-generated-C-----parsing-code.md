@@ -6,20 +6,20 @@ Generally, everything is in scope here that cuts down on the generated C++ code�
 
 With that in mind, the most promising class of optimizations is anything that exploits global knowledge about what the final, fully linked HTO module is actually going to make use of.  The following is a list of specific instances that seems worth looking into:
 
-- Skip any hooks that aren’t ever implemented.
+- ~~Skip any hooks that aren’t ever implemented.~~
 
 - Skip types that aren't needed
-	- Don't emit anything relating to a non-public type that's not used anywhere (units, enums, etc.). If that leaves a compilation unit, empty, skip compiling it all together.
+	- ~~Don't emit anything relating to a non-public type that's not used anywhere (units, enums, etc.). If that leaves a compilation unit, empty, skip compiling it all together.~~
 
 - Skip unit state that’s never used:
-	- Sink state (including for reassembly)
-	- Filter state (and aim to infer `%filter` automatically)
-	- Random access state (and aim to infer `%random-access` automatically)
-	- Fields that are never read anywhere (treat them like anonymous fields instead)
+	- ~~Sink state (including for reassembly)~~
+	- ~~Filter state (and aim to infer `%filter` automatically)~~
+	- ~~Random access state (and aim to infer `%random-access` automatically)~~
+	- ~~Fields that are never read anywhere (treat them like anonymous fields instead)~~
 	- Type information that's never accessed
 
 - Skip logic that’s not needed:
-	- Random access: most hooks will never update the input position
+	- ~~Random access: most hooks will never update the input position~~
 	- Skip `__self` locals and parameters where not needed
 	- If the value of an anonymous field is never used, skip anything that’s not directly needed for just skipping over it.
 	- Suspending: if we know that we won’t need to suspend a parser, remove everything related to that, including the top-level fiber wrapping (and/or: provide a separate entry point for the host application that skips the wrapping)
