@@ -7,15 +7,15 @@ General process:
     - If this is a major release create a `X.Y+1-dev` commit on `main` and push it later.
 * push tags (`release`, `vX.Y.Z`) and branch (`release/X.Y`)
 * wait for [release to be created](https://github.com/zeek/spicy/releases). This might take some time as the release job waits for other jobs to pass first
-* remove stray "releases" like `release` or `beta` produced by GH from tags
 * confirm that release artifacts contain all artifacts; if a platform is missing download its release artifact from the Cirrus CI task artifacts and upload manually (rename if needed); you can use e.g., `scripts/store_release_artifacts --commit vX.Y.Z` to download all artifacts for a certain tag.
 * check that source tarball `spicy-X.Y.Z.tar.gz` has correct name; else rename via edit of release
 * if release branched from `main`:
-    - add a new version skeleton to `NEWS.rst` and commit
+    - add a new version skeleton to `NEWS.rst`, set version in `VERSION` to `vX.Y+1.Z-dev, commit
     - create annotated tag for next version on that commit, e.g.,
       ```
-      git tag -a vX.Y+1.Z -m 'Start of X.Y+1.Z development'
+      git tag -a vX.Y+1.Z-dev -m 'Start of X.Y+1.Z development'
       ```
+    - push updated `main` and dev tag
 * if update to latest release:
   - update the `spicy:latest` Docker image
     ```
