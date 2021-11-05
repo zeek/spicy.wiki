@@ -162,3 +162,7 @@ In trial mode, parsing proceeds just as normal except for two things:
 1. We change what happens when we encounter a parse error: instead of bailing out, we switch into *synchronization mode* (see above).
 2. If a unit calls `confirm()` , we declare success by: switching off trial mode, executing the `%confirmed` hook, and then proceeding parsing normally.
 3. If a unit calls `reject()`, we declare failure by: executing the `%reject` hook and then either enabling synchronization mode or turning off the parser altogether, depending which use case we're in. (Note: Not quite sure, but maybe `trial_mode` is actually not a boolean, but a three-state flag to track whether we want synchronize or abort on rejection.)
+
+## Pointers
+
+- Tests from old test suite [here](https://github.com/rsmmr/hilti/tree/master/tests/spicy/synchronize)
