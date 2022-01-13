@@ -4,25 +4,24 @@ The setups tested in CI are intended to cover all platforms supported under [Zee
 
 The following configurations are continuously tested in CI, see the build configurations linked in the platform column for details:
 
-| Platform                                                                             | Compiler    | Zeek | Supported platform | CI       | Notes                                                |
-| ------------                                                                         | --------    | ---- | ------------------ | --       | -------                                              |
-| [alpine-3.12](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.alpine-3.12) | gcc-9       | 3.0  | ✅                 | ✅       |                                                      |
-| [centos-7](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.centos-7)       | gcc-9       | 3.0  | ✅                 | ✅       | Compiler from `devtoolset-9`                         |
-| [centos-8](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.centos-8)       | gcc-9       | 3.0  | ✅                 | ✅       |                                                      |
-| [fedora-32](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.fedora-32)     | gcc-10      | 3.0  | ✅                 | `main`   |                                                      |
-| [fedora-33](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.fedora-33)     | gcc-10      | 3.0  | ✅                 | `main`   |                                                      |
-| [freebsd-11.04](https://github.com/zeek/spicy/blob/main/ci/prepare_freebsd.sh)       | clang-10    | 3.0  | ✅                 | ✅       | Zeek from distribution                               |
-| [freebsd-12.02](https://github.com/zeek/spicy/blob/main/ci/prepare_freebsd.sh)       | clang-10    | 3.0  | ✅                 | ✅       | Zeek from distribution                               |
-| [ubuntu-16](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.ubuntu-16)     | clang-11    | 3.0  | ✅                 | `main`   | [Compiler from LLVM upstream](https://apt.llvm.org/) |
-| [ubuntu-18](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.ubuntu-18)     | clang-9     | 3.0  | ✅                 | `main`   |                                                      |
-| [ubuntu-20](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.ubuntu-20)     | gcc-9       | 3.0  | ✅                 | `main`   |                                                      |
-| [debian-9](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.debian-9)       | clang-11    | 3.2  | ✅                 | `main`   | [Compiler from LLVM upstream](https://apt.llvm.org/) |
-| [debian-10](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.debian-10)     | clang-11    | 3.0  | ✅                 | `main`   |                                                      |
-| [debian-11](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.debian-11)     | gcc-10      | N/A  | ✅                 | `main`   |                                                      |
-| [MacOS Catalina](https://github.com/zeek/spicy/blob/main/.cirrus.yml)                | Apple Clang | 3.2  | ✅                 | ✅       |                                                      |
-| [MacOS Catalina (Homebrew)](https://github.com/zeek/homebrew-zeek)                   | Apple Clang | 3.2  | ✅                 | `main`   | Zeek and Spicy from Homebrew; only sanity checks     |
-| [MacOS Big Sur](https://github.com/zeek/spicy/blob/main/.cirrus.yml)                 | Apple Clang | 3.2  | ✅                 | ✅       |                                                      |
-| [MacOS Big Sur (Homebrew)](https://github.com/zeek/homebrew-zeek)                    | Apple Clang | 3.2  | ✅                 | `main`   | Zeek and Spicy from Homebrew; only sanity checks     |
+| Platform                                                                                     | Compiler    | Zeek | Supported platform | CI       | Notes                                                |
+| ------------                                                                                 | --------    | ---- | ------------------ | --       | -------                                              |
+| [alpine-3.12](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.alpine-3.12)         | gcc-9       | 3.0  | ✅                 | ✅       |                                                      |
+| [centos-stream-8](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.centos-stream-8) | gcc-9       | 3.0  | ✅                 | ✅       |                                                      |
+| [fedora-32](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.fedora-32)             | gcc-10      | 3.0  | ✅                 | `main`   |                                                      |
+| [fedora-33](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.fedora-33)             | gcc-10      | 3.0  | ✅                 | `main`   |                                                      |
+| [freebsd-11.04](https://github.com/zeek/spicy/blob/main/ci/prepare_freebsd.sh)               | clang-10    | 3.0  | ✅                 | ✅       | Zeek from distribution                               |
+| [freebsd-12.02](https://github.com/zeek/spicy/blob/main/ci/prepare_freebsd.sh)               | clang-10    | 3.0  | ✅                 | ✅       | Zeek from distribution                               |
+| [ubuntu-16](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.ubuntu-16)             | clang-11    | 3.0  | ✅                 | `main`   | [Compiler from LLVM upstream](https://apt.llvm.org/) |
+| [ubuntu-18](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.ubuntu-18)             | clang-9     | 3.0  | ✅                 | `main`   |                                                      |
+| [ubuntu-20](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.ubuntu-20)             | gcc-9       | 3.0  | ✅                 | `main`   |                                                      |
+| [debian-9](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.debian-9)               | clang-11    | 3.2  | ✅                 | `main`   | [Compiler from LLVM upstream](https://apt.llvm.org/) |
+| [debian-10](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.debian-10)             | clang-11    | 3.0  | ✅                 | `main`   |                                                      |
+| [debian-11](https://github.com/zeek/spicy/blob/main/docker/Dockerfile.debian-11)             | gcc-10      | N/A  | ✅                 | `main`   |                                                      |
+| [MacOS Catalina](https://github.com/zeek/spicy/blob/main/.cirrus.yml)                        | Apple Clang | 3.2  | ✅                 | ✅       |                                                      |
+| [MacOS Catalina (Homebrew)](https://github.com/zeek/homebrew-zeek)                           | Apple Clang | 3.2  | ✅                 | `main`   | Zeek and Spicy from Homebrew; only sanity checks     |
+| [MacOS Big Sur](https://github.com/zeek/spicy/blob/main/.cirrus.yml)                         | Apple Clang | 3.2  | ✅                 | ✅       |                                                      |
+| [MacOS Big Sur (Homebrew)](https://github.com/zeek/homebrew-zeek)                            | Apple Clang | 3.2  | ✅                 | `main`   | Zeek and Spicy from Homebrew; only sanity checks     |
 
 But for Zeek we typically prefer distribution packages over installing directly from source; for Zeek we use prebuild pinned packages from [Zeek's build service](https://build.opensuse.org/package/show/security:zeek/zeek). For some setups it might still be necessary to install requirements from non-distribution sources; we e.g., install LLVM from [upstream packages for Debian-like distributions](https://apt.llvm.org/) or from source; the same sometimes applies to Bison, Flex, or CMake.
 
