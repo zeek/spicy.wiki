@@ -50,7 +50,7 @@ You should now see the Spicy parsers as their stacks in the graphs, placed right
 Normally, when using a profiler/debugger with `*.hlto` files, they won't have access to the generated C++ code, meaning they can't show source code information for a lot of what's going on. To retain the source code when building the analyzer, use `spicyz` with `-T`:
 
 ```
-# TMP=/dir/to/place/code spicyz -T -o my-analyzer.hlto my-analyzer.spicy my-analyzer.evt
+# TMPDIR=/dir/to/place/code spicyz -T -o my-analyzer.hlto my-analyzer.spicy my-analyzer.evt
 
 ```
 
