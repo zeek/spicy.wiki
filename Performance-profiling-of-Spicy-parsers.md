@@ -85,7 +85,7 @@ spicy/unit/Foo::X                                           1    4608137      90
 spicy/unit/Foo::X::x                                        1    4506502      88.77      88.77
 ```
 
-Usually the most interesting parts are the lines starting with `spicy/unit` (showing execution times for parsing units and their fields), and `spicy/event` (showing the time it takes to create (not process) a Zeek event).
+Usually the most interesting parts are the lines starting with `spicy/unit` (showing execution times for parsing units and their fields), and `spicy/event` (showing the time it takes to create (not process) a Zeek event). The latter isn't shown in the example.
 
 The time values represent a high-precision internal clock with no direct meaning, so the percentages are most useful. `samples` counts how often the corresponding code blocks were executed. For recursive functions/units, only the top-level instance is counted/measured.
 
