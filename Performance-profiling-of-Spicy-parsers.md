@@ -71,7 +71,7 @@ Then run Zeek with ``Spicy::enable_profiling`` to get a timing dump at the end:
 #
 # Profiling results
 #
-# name                                                samples       wall      avg-%    total-%
+# name                                                  count       time      avg-%    total-%
 hlt/fiber/save-stack                                        2       8938       0.09       0.18
 hlt/func/Foo::X::__on_x                                     1    4446076      87.58      87.58
 hlt/func/Foo::X::__parse_Foo_X_stage2                       1    4565265      89.93      89.93
@@ -87,7 +87,7 @@ spicy/unit/Foo::X::x                                        1    4506502      88
 
 Usually the most interesting parts are the lines starting with `spicy/unit` (showing execution times for parsing units and their fields), and `spicy/event` (showing the time it takes to create (not process) a Zeek event). The latter isn't shown in the example.
 
-The time values represent a high-precision internal clock with no direct meaning, so the percentages are most useful. `samples` counts how often the corresponding code blocks were executed. For recursive functions/units, only the top-level instance is counted/measured.
+The time values represent a high-precision internal clock with no direct meaning, so the percentages are most useful. The measure corresponding blocks of code executed. `count` counts how often the blocks were executed. For recursive functions/units, only the top-level instance is counted/measured.
 
 
 
