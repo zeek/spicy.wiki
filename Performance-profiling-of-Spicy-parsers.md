@@ -58,8 +58,6 @@ Once https://github.com/zeek/spicy-plugin/pull/205 will have landed, you can pas
 
 # Using Spicy's built-in profiler.
 
-There's are experimental [branches of Spicy](https://github.com/zeek/spicy/tree/topic/robin/profiling) and [the plugin](https://github.com/zeek/spicy-plugin/tree/topic/robin/profiling) that can instrument the generated C++ code to collect timing information through a new option `-Z`.
-
 ```
 # spicyz -Z -o my-analyzer.hlto my-analyzer.spicy my-analyzer.evt
 ```
