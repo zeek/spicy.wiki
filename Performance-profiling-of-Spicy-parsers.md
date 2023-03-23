@@ -1,10 +1,10 @@
 This captures some notes for gathering performance statistics for Spicy parsers. The following assumes you are using Spicy and plugin bundled with Zeek.
 
-# Creating Flame Graphs.
+# Creating Flame Graphs
 
 The two main challenges when creating flame graphs is (1) compiling everything with frame pointer to get consistent stack traces, and (2) cleaning up the collected performance samples to account for Spicy's stack switching.
 
-## Frame pointers.
+## Frame pointers
 
 - Build Zeek (and hence Spicy's runtime library) with frame pointers:
 
@@ -93,7 +93,15 @@ Usually the most interesting parts are the lines starting with `spicy/unit` (sho
 
 The time values represent a high-precision internal clock with no direct meaning, so the percentages are most useful. The measure corresponding blocks of code executed. `count` counts how often the blocks were executed. For recursive functions/units, only the top-level instance has their time measured (but all instances are counted).
 
+# Fiber statistics
 
+Spicy internally uses fibers (co-routines) to switch quickly between different analyzers. To get some statistics on their usage, the Spicy plugin comes with a Zeek script:
+
+```
+# zeek -Cr trace.pcap my-analyzer.hlto Zeek/scripts/misc/resource-usage
+
+[TODO: Insert example output]
+```
 
 
 
