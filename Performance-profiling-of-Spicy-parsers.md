@@ -1,4 +1,4 @@
-This captures some notes for gathering performance statistics for Spicy parsers. The following assumes we're using Spicy and plugin bundled with Zeek.
+This captures some notes for gathering performance statistics for Spicy parsers. The following assumes you are using Spicy and plugin bundled with Zeek.
 
 # Creating Flame Graphs.
 
@@ -6,7 +6,7 @@ The two main challenges when creating flame graphs is (1) compiling everything w
 
 ## Frame pointers.
 
-- Build Zeek (and hence Spicy's runtime librart) with frame pointers:
+- Build Zeek (and hence Spicy's runtime library) with frame pointers:
 
   ```
   # CFLAGS=-fno-omit-frame-pointer  CXXFLAGS=-fno-omit-frame-pointer ./configure --generator=Ninja --ccache --disable-zeekctl --disable-python
@@ -14,18 +14,16 @@ The two main challenges when creating flame graphs is (1) compiling everything w
 
   If you also want to use a non-standard compiler (say, clang), add `CC=/path/to/clang CXX=/path/to/clang++`.
 
-- We also need `malloc` and friends with frame pointers. One way to do that is using [jemalloc](https://github.com/jemalloc/jemalloc). It's easy to compile yourself:
+- We also need `malloc` and friends with frame pointers. One way to do that is using a custom [jemalloc](https://github.com/jemalloc/jemalloc). It's easy to build with frame pointers:
 
   ```
   # CFLAGS=-fno-omit-frame-pointer ./configure && make && make install
   ```
    
-  (It might even compile with frame pointers by default, not sure.)
-
-  Then inject it into processes like this:
+  Then inject it into processes through `LD_PRELOAD`, like globally like this:
 
   ```
-  # LD_PRELOAD=/usr/local/lib/libjemalloc.so.2
+  # export LD_PRELOAD=/usr/local/lib/libjemalloc.so.2
   ```
 
 ## Generating graphs
@@ -54,9 +52,15 @@ Normally, when using a profiler/debugger with `*.hlto` files, they won't have ac
 
 ```
 
-Once https://github.com/zeek/spicy-plugin/pull/205 will have landed, you can pass that `-T` to CMake when building your analyzer through the standard build setup.
+With a recent Spicy plugin from git, you can also set that flag when building your analyzer through CMake:
+
+```
+# `cmake -DSPICYZ_FLAGS=-T [...]`
+```
 
 # Using Spicy's built-in profiler.
+
+Since version 1.8 (currently only in git `main`), Spicy also provides a built-in profiling mode (`-Z`) that adds measurement instrumentation to your analyzer:
 
 ```
 # spicyz -Z -o my-analyzer.hlto my-analyzer.spicy my-analyzer.evt
@@ -65,6 +69,8 @@ Once https://github.com/zeek/spicy-plugin/pull/205 will have landed, you can pas
 Then run Zeek with ``Spicy::enable_profiling`` to get a timing dump at the end:
 
 ```
+[TODO: Update example output, it looks a bit different now.]
+
 # zeek -r -Cr trace.pcap my-analyzer.hlto Spicy::enable_profiling=T
 #
 # Profiling results
@@ -85,7 +91,7 @@ spicy/unit/Foo::X::x                                        1    4506502      88
 
 Usually the most interesting parts are the lines starting with `spicy/unit` (showing execution times for parsing units and their fields), and `spicy/event` (showing the time it takes to create (not process) a Zeek event). The latter isn't shown in the example.
 
-The time values represent a high-precision internal clock with no direct meaning, so the percentages are most useful. The measure corresponding blocks of code executed. `count` counts how often the blocks were executed. For recursive functions/units, only the top-level instance is counted/measured.
+The time values represent a high-precision internal clock with no direct meaning, so the percentages are most useful. The measure corresponding blocks of code executed. `count` counts how often the blocks were executed. For recursive functions/units, only the top-level instance has their time measured (but all instances are counted).
 
 
 
