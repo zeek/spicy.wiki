@@ -15,7 +15,7 @@ Most of the CI pipeline can be tested by creating a tag starting in `v*`, e.g., 
 * confirm that release artifacts contain all artifacts; if a platform is missing download its release artifact from the Cirrus CI task artifacts and upload manually (rename if needed); you can use e.g., `scripts/store_release_artifacts --commit vX.Y.Z` to download all artifacts for a certain tag.
 * check that source tarball `spicy-X.Y.Z.tar.gz` has correct name; else rename via edit of release
 * if release branched from `main`:
-    - add a new version skeleton to `NEWS.rst`, set version in `VERSION` to `vX.Y+1.Z-dev, commit
+    - add a new version skeleton to `NEWS.rst`, set version in `VERSION` to `vX.Y+1.Z-dev`, commit
     - create annotated tag for next version on that commit, e.g.,
       ```
       git tag -a vX.Y+1.Z-dev -m 'Start of X.Y+1.Z development'
