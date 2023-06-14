@@ -5,7 +5,6 @@ Most of the CI pipeline can be tested by creating a tag starting in `v*`, e.g., 
 
 * Update `release` version in `doc/conf.py` (we could put this information somewhere else, too).
 * Make sure `NEWS.rst` is up-to-date: remove `in progress` from release being made if needed
-* ~~Make sure that Git submodules (at least `zeek/spicy-plugin` and `zeek/spicy-analyzers`) are up-to-date.~~
 * if needed: cut release branch (naming scheme `release/X.Y`) and change to it
 * tag a release with `update-changes -R vX.Y.Z`. _The commit message **must not** contain `skip CI` (from default template) as that would skip the release pipeline
     - If this is a major release create a `X.Y+1-dev` commit on `main` and push it later.
@@ -21,13 +20,7 @@ Most of the CI pipeline can be tested by creating a tag starting in `v*`, e.g., 
       git tag -a vX.Y+1.Z-dev -m 'Start of X.Y+1.Z development'
       ```
     - push updated `main` and dev tag
-* if update to latest release:
-  - update the `spicy:latest` Docker image
-    ```
-    docker pull zeekurity/spicy:X.Y.Z
-    docker tag zeekurity/spicy:X.Y.Z zeekurity/spicy:latest
-    docker push zeekurity/spicy:latest  # Requires `docker login` for 'zeekurity' user
-    ```
+* ~if update to latest release:
   - update `README` to point the overview table near the top to point to the latest release
   - bump version in [Spicy Homebrew formula](https://github.com/zeek/homebrew-zeek/blob/master/Formula/spicy.rb)
-* check if Spicy and spicy-plugin should be bumped in https://github.com/zeek/zeek.
+* check if Spicy should be bumped in https://github.com/zeek/zeek.
