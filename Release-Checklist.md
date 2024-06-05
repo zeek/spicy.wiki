@@ -20,7 +20,8 @@ Most of the CI pipeline can be tested by creating a tag starting in `v*`, e.g., 
       git tag -a vX.Y+1.Z-dev -m 'Start of X.Y+1.Z development'
       ```
     - push updated `main` and dev tag
-* ~if update to latest release:
+* if update to latest release:
   - update `README` to point the overview table near the top to point to the latest release
   - bump version in [Spicy Homebrew formula](https://github.com/zeek/homebrew-zeek/blob/master/Formula/spicy.rb)
 * check if Spicy should be bumped in https://github.com/zeek/zeek.
+* activate the newly released version in [RTD](https://readthedocs.org/projects/spicy-docs/versions/)
